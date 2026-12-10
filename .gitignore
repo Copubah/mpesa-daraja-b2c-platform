@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+secrets/
+credentials/
+.DS_Store
+coverage/
+*.log
