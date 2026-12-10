@@ -53,18 +53,13 @@ sequenceDiagram
     A->>P: Audit callback and set SUCCESS or FAILED
     A-->>D: Callback acknowledgement
 
-    opt Request times out or outcome cannot be confirmed
-        A->>P: Mark UNKNOWN; never automatically repeat the payout
-        W->>P: Inspect stale reconciliation candidate
-        opt M-Pesa transaction ID/receipt is available
-            W->>D: Submit Transaction Status query
-            D->>A: Status result or timeout callback
-            A->>P: Audit attempt and update state if the result is conclusive
-        end
-        opt No M-Pesa transaction ID is available
-            W->>P: Leave candidate for manual investigation
-        end
-    end
+    A->>P: If outcome is uncertain, mark UNKNOWN
+    Note over A,W: Never resubmit the original payout
+    W->>P: Inspect stale reconciliation candidate
+    W->>D: Query status only when an M-Pesa transaction ID is available
+    D->>A: Status result or timeout callback
+    A->>P: Audit attempt and update state when result is conclusive
+    Note over W,P: Without an M-Pesa ID, leave the candidate for manual investigation
 ```
 
 ## Requirements and setup
